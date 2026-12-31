@@ -31,6 +31,12 @@ describe("appendformData", () => {
     expect(form.querySelectorAll("input").length).toBe(0);
   });
 
+  it("preserves line breaks in hidden field values", () => {
+    const notes = "First line\r\nSecond line\nThird line";
+    appendDataToForm({ notes }, form);
+    expect(form.querySelector<HTMLInputElement>('input[name="notes"]')?.value).toBe(notes);
+  });
+
   it("should add the data", () => {
     const now = new Date();
     appendDataToForm(
