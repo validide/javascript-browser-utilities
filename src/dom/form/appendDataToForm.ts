@@ -1,8 +1,8 @@
 function appendInput(form: HTMLFormElement, name: string, value: string): void {
   const input = form.ownerDocument.createElement("input");
   input.name = name;
-  input.value = value;
   input.type = "hidden";
+  input.value = value;
   form.appendChild(input);
 }
 
